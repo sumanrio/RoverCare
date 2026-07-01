@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+/* Force scroll isolation */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh !important;
+  overflow: hidden !important;
+  position: fixed;
+  width: 100%;
+}
+
+#root {
+  height: 100vh !important;
+  overflow: hidden !important;
+  width: 100%;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  -ms-overflow-style: none;
+  /* IE/Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* White & Green Palette — from Color Template */
+  --color-dark-forest: #1B3D1B;
+  /* darkest green — overlays, badges */
+  --color-deep-green: #2D6B2D;
+  /* primary action color */
+  --color-mid-green: #4A8A4A;
+  /* secondary / muted text */
+  --color-sage: #82B882;
+  /* accent / highlights */
+  --color-pale-green: #C8DCC8;
+  /* light tint backgrounds */
+  --color-off-white: #F5F8F5;
+  /* page background */
+  --color-silver: #C5C5C5;
+  /* neutral gray */
+  --color-white: #FFFFFF;
+  /* pure white cards */
+
+  /* Semantic aliases */
+  --primary-bg: var(--color-off-white);
+  --card-bg: var(--color-white);
+  --text-dark: var(--color-deep-green);
+  --text-muted: var(--color-mid-green);
+  --border-light: var(--color-pale-green);
+  --half-white: var(--color-off-white);
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-off-white)] text-[var(--color-deep-green)] font-body antialiased;
+    background-image: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .btn-rescue {
+    @apply px-8 py-4 bg-[#2D6B2D] text-white rounded-xl font-semibold transition-all duration-300 hover:bg-[#1B3D1B] shadow-lg shadow-[#2D6B2D]/30 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3;
+  }
+
+  .btn-outline-rescue {
+    @apply px-8 py-4 bg-transparent border-2 border-[#2D6B2D] text-[#2D6B2D] rounded-xl font-semibold transition-all duration-300 hover:bg-[#2D6B2D] hover:text-white hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3 shadow-sm;
+  }
+
+  .rescue-card {
+    @apply bg-white border border-[#C8DCC8] rounded-2xl p-8 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-[#82B882] hover:-translate-y-1;
+  }
+
+  .glass-ui {
+    @apply bg-white/80 backdrop-blur-xl border border-[#C8DCC8] shadow-sm;
+  }
+
+  .input-rescue {
+    @apply w-full px-5 py-3.5 bg-[#F5F8F5] border border-[#C8DCC8] rounded-xl focus:outline-none focus:bg-white focus:border-[#2D6B2D] focus:ring-[3px] focus:ring-[#2D6B2D]/20 transition-all font-medium text-[#2D6B2D] placeholder-[#4A8A4A]/50;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
